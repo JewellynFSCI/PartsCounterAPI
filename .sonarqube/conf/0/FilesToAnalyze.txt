@@ -1,0 +1,17 @@
+﻿C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\Controllers\APIController.cs
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\DataAccess\APIRepo.cs
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\Model\DefaultAPIResponse.cs
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\Model\SummaryPartsCounterModel.cs
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\Model\ViewModel.cs
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\Program.cs
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\obj\Debug\net8.0\PartsCounterAPI.GlobalUsings.g.cs
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\obj\Debug\net8.0\.NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\obj\Debug\net8.0\PartsCounterAPI.AssemblyInfo.cs
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\obj\Debug\net8.0\PartsCounterAPI.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\appsettings.Development.json
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\appsettings.json
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\.gitattributes
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\.gitignore
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\PartsCounterAPI.http
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\Properties\launchSettings.json
+C:\Users\jpguillermo\Documents\Visual Studio 2022\PartsCounter\PartsCounterAPI\PartsCounterAPI\Properties\PublishProfiles\FolderProfile.pubxml
