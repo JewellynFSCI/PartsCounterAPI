@@ -23,6 +23,16 @@ namespace PartsCounterAPI.Controllers
             _repo = repo;
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Get()
+        {
+            return Ok(new DefaultAPIResponse<dynamic>
+            {
+                Success = true
+            });
+        }
+
+
         [HttpGet("{wos}")]
         public async Task<IActionResult> PartsCounter([FromRoute] string wos)
         {
