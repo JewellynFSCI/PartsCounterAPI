@@ -38,7 +38,7 @@ namespace PartsCounterAPI.Controllers
         {
             if (string.IsNullOrWhiteSpace(wos))
             {
-                return BadRequest(new DefaultAPIResponse<IEnumerable<SummaryPartsCounterModel>>
+                return BadRequest(new DefaultAPIResponse<SummaryPartsCounterModel>
                 {
                     Success = false,
                     Message = "Parameter 'wos' is required."
@@ -49,13 +49,14 @@ namespace PartsCounterAPI.Controllers
             {
                 var result = await _repo.GetPartsCounterDetails(wos);
                 return Ok(result);
+                //return Ok(new DefaultAPIResponse<SummaryPartsCounterModel> {Success = true, Data = result , Message = null });
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error while retrieving parts counter for WOS: {WOS}", wos);
 
                 return StatusCode(StatusCodes.Status500InternalServerError,
-                    new DefaultAPIResponse<IEnumerable<SummaryPartsCounterModel>>
+                    new DefaultAPIResponse<SummaryPartsCounterModel>
                     {
                         Success = false,
                         Message = "An unexpected error occurred.",

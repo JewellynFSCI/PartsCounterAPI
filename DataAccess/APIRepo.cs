@@ -19,27 +19,25 @@ namespace PartsCounterAPI.DataAccess
         }
 
         #region GetPartsCounterDetails
-        public async Task<DefaultAPIResponse<IEnumerable<SummaryPartsCounterModel>>> GetPartsCounterDetails(string wos)
+        public async Task<DefaultAPIResponse<SummaryPartsCounterModel>> GetPartsCounterDetails(string wos)
         {
             try
             {
-                _connection.Open();
                 var query = "sp_getPartsCounterDetails";
                 var parameters = new { p_wos = wos };
 
-                var result = await _connection.QueryAsync<SummaryPartsCounterModel>(
+                var result = await _connection.QueryFirstOrDefaultAsync<SummaryPartsCounterModel>(
                     query,
                     parameters,
                     commandType: CommandType.StoredProcedure
-                    );
+                );
 
-                return new DefaultAPIResponse<IEnumerable<SummaryPartsCounterModel>>
+                return new DefaultAPIResponse<SummaryPartsCounterModel>
                 {
                     Data = result,
-                    Message = result.Any() ? "Data retrieved successfully." : "No data found.",
-                    Success = result.Any()
+                    Message = result != null ? "Data retrieved successfully." : "No data found.",
+                    Success = result != null
                 };
-
             }
             catch (Exception ex)
             {
