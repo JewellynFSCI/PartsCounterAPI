@@ -19,7 +19,7 @@ namespace PartsCounterAPI.DataAccess
         }
 
         #region GetPartsCounterDetails
-        public async Task<DefaultAPIResponse<SummaryPartsCounterModel>> GetPartsCounterDetails(string wos)
+        public async Task<SummaryPartsCounterModel> GetPartsCounterDetails(string wos)
         {
             try
             {
@@ -32,12 +32,7 @@ namespace PartsCounterAPI.DataAccess
                     commandType: CommandType.StoredProcedure
                 );
 
-                return new DefaultAPIResponse<SummaryPartsCounterModel>
-                {
-                    Data = result,
-                    Message = result != null ? "Data retrieved successfully." : "No data found.",
-                    Success = result != null
-                };
+                return result;
             }
             catch (Exception ex)
             {

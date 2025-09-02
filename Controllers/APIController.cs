@@ -23,7 +23,7 @@ namespace PartsCounterAPI.Controllers
             _repo = repo;
         }
 
-        [HttpGet]
+        [HttpGet("ngm")]
         public async Task<IActionResult> Get()
         {
             return Ok(new DefaultAPIResponse<dynamic>
@@ -33,40 +33,21 @@ namespace PartsCounterAPI.Controllers
         }
 
 
-        [HttpGet("{wos}")]
-        public async Task<IActionResult> PartsCounter([FromRoute] string wos)
+        [HttpGet("ngm/{wos}")]
+        [ProducesResponseType(typeof(DefaultAPIResponse<SummaryPartsCounterModel>), 200)]
+        [ProducesResponseType(500)]
+        public async Task<IActionResult> PartsCounter(string wos)
         {
-            if (string.IsNullOrWhiteSpace(wos))
-            {
-                return BadRequest(new DefaultAPIResponse<SummaryPartsCounterModel>
-                {
-                    Success = false,
-                    Message = "Parameter 'wos' is required."
-                });
-            }
-
             try
             {
                 var result = await _repo.GetPartsCounterDetails(wos);
-                return Ok(result);
-                //return Ok(new DefaultAPIResponse<SummaryPartsCounterModel> {Success = true, Data = result , Message = null });
+                //return Ok(result);
+                return Ok(new DefaultAPIResponse<SummaryPartsCounterModel> {Success = true, Data = result , Message = null });
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error while retrieving parts counter for WOS: {WOS}", wos);
-
-                return StatusCode(StatusCodes.Status500InternalServerError,
-                    new DefaultAPIResponse<SummaryPartsCounterModel>
-                    {
-                        Success = false,
-                        Message = "An unexpected error occurred.",
-                        Data = null
-                    });
+                return StatusCode(500, new DefaultAPIResponse<SummaryPartsCounterModel> { Message = ex.Message });
             }
         }
-
-
-        
-
     }
 }
